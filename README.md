@@ -1,14 +1,14 @@
-[![CI](https://github.com/AppelJr/openai-compliance-stack/actions/workflows/ci.yml/badge.svg)](https://github.com/AppelJr/openai-compliance-stack/actions/workflows/ci.yml)
+[![CI](https://github.com/Sovereignty-0ne/openai-compliance-stack/actions/workflows/ci.yml/badge.svg)](https://github.com/Sovereignty-0ne/openai-compliance-stack/actions/workflows/ci.yml)
 
 # OpenAI Compliance Stack
 
 Sovereignty-compatible OpenAI integration, provider-compliance documentation, licensing controls, and cryptographic provenance workspace.
 
-**Repository:** `AppelJr/openai-compliance-stack`  
+**Repository:** `Sovereignty-0ne/openai-compliance-stack`  
 **Default branch:** `main`  
 **Release:** [OpenAI-ChatGPT-Compliance-v1.0.0](https://github.com/AppelJr/openai-compliance-stack/releases/tag/OpenAI-ChatGPT-Compliance-v1.0.0) — **PUBLISHED**  
 **Release tag target:** `07d79e151fede6760c9a87f7f6d1e671889dec96`  
-**Latest main CI:** **PASS** — [run #9](https://github.com/AppelJr/openai-compliance-stack/actions/runs/44176246023)  
+**Latest main CI:** **PASS** — [run #11](https://github.com/Sovereignty-0ne/openai-compliance-stack/actions/runs/44230054481)  
 **Owner internal operation:** **OWNER-AUTHORIZED** (owner-declared; limited to the owner's own operation)  
 **Commercial deployment of Covered Materials:** **NOT AUTHORIZED** (executed Schedule A and required counsel approval pending)
 
