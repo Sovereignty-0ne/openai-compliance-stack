@@ -98,7 +98,7 @@ The Python utility modules are packaged as `openai-compliance-stack-tools` using
 
 ## Architecture and repository lanes
 
-### Swift package — cloud sealing and enforcement
+### Swift package — local sealing and fail-closed cloud boundary
 
 - Sources: `Sources/EveryCloudForEveryone/`
 - Tests: `Tests/EveryCloudForEveryoneTests/`
@@ -106,7 +106,7 @@ The Python utility modules are packaged as `openai-compliance-stack-tools` using
 - Declared platform: macOS 13
 - Dependencies: swift-crypto and CryptoSwift
 
-The Swift package is not represented as a validated OpenAI provider adapter. Build and test results must be tied to an actual workflow run and target platform.
+The Swift package provides local AES-GCM sealing and a fail-closed cloud-provider boundary. No concrete cloud provider adapter or OpenAI provider integration is implemented. Swift build/test status must be tied to the new macOS workflow run.
 
 ### Python utilities — compliance scan and evidence ledger
 
@@ -145,15 +145,16 @@ The compliance scanner is heuristic. Its score is not a compliance attestation, 
 
 The source-structure review is recorded in [`docs/KNOWN_GAPS.md`](docs/KNOWN_GAPS.md). Material gaps include:
 
-1. The Swift test tree references `QResist` and `UniversalCloudSealer`, but corresponding implementations were not present in the reviewed source tree.
-2. `Argon2Wrapper.swift` calls CryptoSwift Scrypt; it is not an Argon2id implementation.
-3. `Blake3Hasher.swift` computes SHA-256; it is not BLAKE3.
-4. `ledger_append.py` uses SHA-256 rather than SHA3-512, uses an in-process threading lock rather than a cross-process file lock, and does not verify the existing chain before append.
-5. The imported material does not establish ML-DSA, ML-KEM, or another post-quantum cryptographic implementation.
-6. `tools/compliance_scan.py` is a heuristic text scanner; its score does not prove cryptographic correctness, complete dependency provenance, policy compliance, or certification.
-7. The imported audit artifact is preserved as received and is not treated as a verified audit result.
+1. `QResist.swift` implements a local digest-mismatch circuit breaker. It does not calculate BLAKE3, attest a device, authenticate a provider, or establish owner authority.
+2. `UniversalCloudSealer.swift` implements local AES-256-GCM sealing with the Scrypt KDF. Cloud-provider operations fail closed because no provider adapters are registered; no cloud upload is claimed.
+3. `ScryptWrapper.swift` uses CryptoSwift Scrypt; it is not Argon2id.
+4. `SHA256Hasher.swift` computes SHA-256; BLAKE3 remains unimplemented. A deprecated `Blake3Hasher` typealias exists only for source compatibility and computes SHA-256.
+5. `ledger_append.py` uses SHA-256 rather than SHA3-512, uses an in-process threading lock rather than a cross-process file lock, and does not verify the existing chain before append.
+6. The imported material does not establish ML-DSA, ML-KEM, or another post-quantum cryptographic implementation.
+7. `tools/compliance_scan.py` is a heuristic text scanner; its score does not prove cryptographic correctness, complete dependency provenance, policy compliance, or certification.
+8. The imported audit artifact is preserved as received and is not treated as a verified audit result.
 
-The latest main CI workflow passed. That does not resolve the implementation gaps above or establish a production security review. No production integration approval or legal certification is claimed.
+A Swift Package CI workflow is added with this change. Its result must be tied to the PR commit and inspected before the Swift package is marked verified. Existing Python workflow results do not validate Swift sources. No production integration approval or legal certification is claimed.
 
 ## Change and release discipline
 
