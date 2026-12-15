@@ -12,8 +12,8 @@
 │   └── THIRD-PARTY-NOTICES.md
 ├── Sources/
 │   └── EveryCloudForEveryone/
-│       ├── Argon2Wrapper.swift
-│       ├── Blake3Hasher.swift
+│       ├── ScryptWrapper.swift
+│       ├── SHA256Hasher.swift
 │       ├── CloudProvider.swift
 │       ├── ContractEnforcer.swift
 │       ├── EncryptionMode.swift

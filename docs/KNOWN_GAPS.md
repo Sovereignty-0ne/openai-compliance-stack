@@ -12,10 +12,16 @@
 
 ## Cryptographic naming/algorithm discrepancies
 
-1. `Argon2Wrapper.swift` calls CryptoSwift's Scrypt implementation. It is not an Argon2id implementation. `KeyManager.swift` comments describing Argon2/Argon2id therefore overstate the actual KDF.
-2. `Blake3Hasher.swift` explicitly computes SHA-256. It is not BLAKE3 despite the type name.
+1. `ScryptWrapper.swift` uses CryptoSwift Scrypt. It is not Argon2id; the misleading `Argon2Wrapper` name has been removed.
+2. `SHA256Hasher.swift` computes SHA-256. BLAKE3 is not implemented; the deprecated `Blake3Hasher` alias computes SHA-256 only.
 3. `ledger_append.py` uses SHA-256 for its event chain, not SHA3-512. Its in-process threading lock is not a cross-process file lock, and append does not first verify the existing chain.
 4. The imported material does not establish ML-DSA, ML-KEM, or another post-quantum cryptographic implementation.
+
+## Cloud-provider boundary
+
+- `UniversalCloudSealer` performs local AES-256-GCM sealing with the Scrypt KDF.
+- Provider-specific operations return failure until a real adapter is registered. No remote cloud upload, provider credential exchange, or remote sealing is claimed.
+- `QResist` is a local digest-mismatch circuit breaker. It is not BLAKE3, device attestation, or provider verification.
 
 ## Compliance-scanner limitations
 
