@@ -111,42 +111,42 @@ final class SHA256HasherTests: XCTestCase {
     }
 }
 
-final class Argon2WrapperTests: XCTestCase {
+final class ScryptWrapperTests: XCTestCase {
 
     func testDeriveKeyProducesExpectedLength() {
         let salt = KeyManager.generateSalt()
-        let key = Argon2Wrapper.deriveKey(passphrase: "pass", salt: salt)
-        XCTAssertEqual(key.count, Argon2Wrapper.Parameters.default.outputLength)
+        let key = ScryptWrapper.deriveKey(passphrase: "pass", salt: salt)
+        XCTAssertEqual(key.count, ScryptWrapper.Parameters.default.outputLength)
     }
 
     func testSameSaltAndPassphraseProducesSameKey() {
         let salt = KeyManager.generateSalt()
-        let k1 = Argon2Wrapper.deriveKey(passphrase: "same", salt: salt)
-        let k2 = Argon2Wrapper.deriveKey(passphrase: "same", salt: salt)
+        let k1 = ScryptWrapper.deriveKey(passphrase: "same", salt: salt)
+        let k2 = ScryptWrapper.deriveKey(passphrase: "same", salt: salt)
         XCTAssertEqual(k1, k2)
     }
 
     func testDifferentSaltsProduceDifferentKeys() {
-        let k1 = Argon2Wrapper.deriveKey(passphrase: "pass", salt: Data("salt1".utf8))
-        let k2 = Argon2Wrapper.deriveKey(passphrase: "pass", salt: Data("salt2".utf8))
+        let k1 = ScryptWrapper.deriveKey(passphrase: "pass", salt: Data("salt1".utf8))
+        let k2 = ScryptWrapper.deriveKey(passphrase: "pass", salt: Data("salt2".utf8))
         XCTAssertNotEqual(k1, k2)
     }
 
     func testDifferentPassphrasesProduceDifferentKeys() {
         let salt = Data("fixed-salt".utf8)
-        let k1 = Argon2Wrapper.deriveKey(passphrase: "pass1", salt: salt)
-        let k2 = Argon2Wrapper.deriveKey(passphrase: "pass2", salt: salt)
+        let k1 = ScryptWrapper.deriveKey(passphrase: "pass1", salt: salt)
+        let k2 = ScryptWrapper.deriveKey(passphrase: "pass2", salt: salt)
         XCTAssertNotEqual(k1, k2)
     }
 
     func testCustomOutputLength() {
-        let params = Argon2Wrapper.Parameters(
+        let params = ScryptWrapper.Parameters(
             memoryCostKiB: 64,
             iterations: 1,
             parallelism: 1,
             outputLength: 64
         )
-        let key = Argon2Wrapper.deriveKey(
+        let key = ScryptWrapper.deriveKey(
             passphrase: "pass",
             salt: Data("salt".utf8),
             parameters: params
