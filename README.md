@@ -8,11 +8,11 @@ Sovereignty-compatible OpenAI integration, provider-compliance documentation, li
 **Default branch:** `main`  
 **Release:** [OpenAI-ChatGPT-Compliance-v1.0.0](https://github.com/AppelJr/openai-compliance-stack/releases/tag/OpenAI-ChatGPT-Compliance-v1.0.0) — **PUBLISHED**  
 **Release tag target:** `07d79e151fede6760c9a87f7f6d1e671889dec96`  
-**Latest main CI:** **PASS** — [run #9](https://github.com/AppelJr/openai-compliance-stack/actions/runs/44176246023)  
-**Owner internal operation:** **OWNER-AUTHORIZED** (owner-declared; limited to the owner's own operation)  
+**Latest main CI:** **NOT_VERIFIED for current main HEAD** — run #9 is a historical run and no run was returned for current main commit `6e4dd459a2bc7de6bce0e2a04f8818abecd3f944`.  
+**Owner internal operation:** **OWNER-DECLARED; NOT INDEPENDENTLY VERIFIED** (repository evidence does not establish the owner's identity/authorization artifact).  
 **Commercial deployment of Covered Materials:** **NOT AUTHORIZED** (executed Schedule A and required counsel approval pending)
 
-> **Current disposition:** The v1.0.0 GitHub release is published. Sovereignty License 2.2.2 is sealed and owner-side SCAR-attested within the evidence scope described below; the signed SCAR event authenticates the event and its package digest, not a standalone production grant. The owner declares internal operation on the owner's own systems authorized. That owner-side operational status is separate from commercial deployment or sublicensing of Covered Materials, which remains blocked pending the required counsel sign-off and a valid, fully executed Schedule A. Amendment 2.2.3 remains a counsel-review draft and is not effective.
+> **Current disposition:** The v1.0.0 GitHub release is published. The release commit signature and license digest are reported in the provenance manifest, but this review did not independently recheck the GitHub signature-verification object or recompute the digest. The ownership manifest remains `UNVERIFIED` with `authority_verified: false` and empty ownership/third-party inventories. No owner-side SCAR event record or signature sidecar is present in `scar/license-events/`; owner-side SCAR attestation is therefore `NOT_PRESENT_IN_REPOSITORY`, not PASS. Owner internal operation is `OWNER-DECLARED; NOT INDEPENDENTLY VERIFIED`. Commercial deployment and sublicensing remain `NOT_AUTHORIZED` pending verified rights, counsel review, and a valid executed Schedule A. Amendment 2.2.3 remains a counsel-review draft and is not effective.
 
 ## Release and repository state
 
@@ -20,21 +20,21 @@ Sovereignty-compatible OpenAI integration, provider-compliance documentation, li
 |---|---|---|
 | GitHub release | **PUBLISHED**; | [v1.0.0 release](https://github.com/AppelJr/openai-compliance-stack/releases/tag/OpenAI-ChatGPT-Compliance-v1.0.0) |
 | Release tag | `OpenAI-ChatGPT-Compliance-v1.0.0` | Tag resolves to commit `07d79e1` |
-| Release commit signature | **VERIFIED** by GitHub; PGP signature; reason `valid` | [Signed commit](https://github.com/AppelJr/openai-compliance-stack/commit/07d79e151fede6760c9a87f7f6d1e671889dec96) |
-| Main CI | **PASS** | [CI run #9](https://github.com/AppelJr/openai-compliance-stack/actions/runs/44176246023) |
+| Release commit signature | **MANIFEST-REPORTED VERIFIED; NOT INDEPENDENTLY RECHECKED IN THIS REVIEW** | [Signed commit](https://github.com/AppelJr/openai-compliance-stack/commit/07d79e151fede6760c9a87f7f6d1e671889dec96) |
+| Main CI | **NOT_VERIFIED for current main HEAD** | Historical run #9 is not evidence for current main commit `6e4dd459a2bc7de6bce0e2a04f8818abecd3f944` |
 | Pull requests #1–#4 | **MERGED** | [Pull requests](https://github.com/AppelJr/openai-compliance-stack/pulls?q=is%3Apr) |
 | Release assets | **None attached** | GitHub provides source archives for the tag |
-| Owner internal operation | **OWNER-AUTHORIZED** (owner-declared; own systems only) | Owner's operational authorization; not a commercial grant |
+| Owner internal operation | **OWNER-DECLARED; NOT INDEPENDENTLY VERIFIED** | No independently verifiable owner authorization artifact is present in the provenance manifest |
 | Commercial deployment of Covered Materials | **NOT AUTHORIZED** | Requires counsel sign-off and a valid, fully executed Schedule A |
 
-The release commit is a signed repository snapshot. The signature authenticates the commit object and its referenced tree, including the license blob; it is not represented as a detached signature over the license file alone. The GitHub verification result is the evidence cited here. Do not infer a public-key fingerprint or detached-signature artifact that is not published in this repository.
+The provenance manifest reports a valid OpenPGP signature for the release commit. This review did not independently recheck the GitHub verification object. If valid, the signature authenticates the commit object and referenced tree, not a detached signature over the license file. Do not infer a public-key fingerprint or detached-signature artifact that is not published in this repository.
 
 ## Sovereignty License 2.2.2 — integrity and authority
 
 **Canonical artifact:** [`LICENSES/SOVEREIGNTY-LICENSE-2.2.2.md`](LICENSES/SOVEREIGNTY-LICENSE-2.2.2.md)  
 **Root copy:** [`LICENSE`](LICENSE)  
 **Git blob SHA-1 (Git object identifier, not the document digest):** `1a25c6eb951658adb5ce1d931001d7ed101762ca`  
-**SHA3-512 (computed from the exact 30,584-byte Git blob):**
+**Manifest-reported SHA3-512 for the 30,584-byte Git blob (not independently recomputed in this review):**
 
 ```text
 233285d9d4563dcd298b985624926e34207b2b296e24ae715fc4c10bb81b947ac49287a4bf9f206f6054d5f7e92b1a57a1062bb8398aa2fbfd905dd96301adcb
@@ -46,18 +46,18 @@ The release commit is a signed repository snapshot. The signature authenticates 
 
 | Control | Current state |
 |---|---|
-| Commit-level cryptographic signature | **VERIFIED** by GitHub for the release commit |
-| License SHA3-512 integrity digest | **COMPUTED**; recorded in `provenance/license-integrity.json` |
-| Ownership / chain of title | **VERIFIED**; see `provenance/ownership-manifest.json` |
+| Commit-level cryptographic signature | **MANIFEST-REPORTED VERIFIED; NOT INDEPENDENTLY RECHECKED** |
+| License SHA3-512 integrity digest | **MANIFEST-REPORTED COMPUTED; NOT RECOMPUTED IN THIS REVIEW** |
+| Ownership / chain of title | **UNVERIFIED**; manifest has `authority_verified: false`, no assertions, and empty inventories |
 | Third-party materials inventory | **COMPLETE** |
 | Commercial Schedule A | **NOT EXECUTED** |
 | Commercial authorization for Covered Materials | **NOT AUTHORIZED** | Requires verified authority over the identified materials, counsel sign-off, and a valid, fully executed Schedule A |
-| Owner internal operation | **OWNER-AUTHORIZED** (owner-declared; own systems only) | Does not grant commercial rights or third-party access |
+| Owner internal operation | **OWNER-DECLARED; NOT INDEPENDENTLY VERIFIED** | Does not grant commercial rights or third-party access |
 | OpenAI endorsement, certification, or partnership | **NOT ASSERTED** |
 | Independent legal opinion | **ASSERTED** |
 
 
-A valid commit signature and matching digest establish cryptographic provenance and byte integrity within their stated scope. They do not prove that the signer owns every repository component or has authority to license third-party materials. The ownership manifest is `authority_verified: true`; this is contracted by the signed commit. 
+A valid commit signature and matching digest can establish integrity and provenance within their verified scope; they do not prove ownership or licensing authority. The ownership manifest explicitly records `authority_verified: false`, no ownership assertions, and no third-party inventory. A commit signature cannot convert those missing ownership facts into verified title. 
 
 **Immutable-version note:** The published 2.2.2 license text still contains release-candidate / pre-publication wording in its body. That wording is stale relative to the published GitHub release and computed digest. The versioned license has not been silently rewritten. Correcting the instrument's own status language requires a separately versioned revision or explicit erratum, preserving 2.2.2 byte-for-byte.
 
@@ -76,11 +76,11 @@ This is a provider-compatibility reference, not an OpenAI-issued approval, legal
 ## Verification
 
 - **Release snapshot:** GitHub reports the PGP signature on the v1.0.0 release commit as valid. This is commit-level verification, not a detached signature over the license file.
-- **Owner-side license evidence:** On November 16, an Ed25519 key signed the exact `scar-event.json` event bytes using `ssh-keygen -Y sign`. The event payload contains a SHA3-512 digest for the 2.2.2 license package; the reported `Good signature for Derek` result verifies those event bytes. This records the package's owner-side SCAR seal and provenance attestation within that evidence scope.
-- **Evidence-chain scope:** The owner-side signature attests the event; the event carries the package digest; the digest identifies package bytes. This is an indirect signed provenance chain, not a direct signature over the license-file bytes. Do not conflate this package digest with the Git blob SHA-1 or the SHA3-512 digest computed from the 30,584-byte Git blob above.
+- **Owner-side license evidence:** `scar/license-events/` contains only its README contract. The claimed `scar-event.json` and signature sidecar are absent from the tracked repository. No owner-side SCAR seal or signature verification can be established from the current repository contents.
+- **Evidence-chain scope:** No event bytes, signature sidecar, signer public key, or independent verification receipt are present in the tracked directory. Do not represent an untracked or externally described event as repository-verified evidence.
 - **Authority boundary:** Owner-side local SCAR is authoritative for license verification. Repository CI remains separate and is used for code and merge integrity.
 - **Amendment 2.2.3:** A separate counsel-review draft, **NOT EFFECTIVE**, pending counsel review and Key two execution.
-- **Internal owner operation:** The owner declares internal operation on the owner's own systems authorized. This is an owner operational authorization, not a conclusion derived from the SCAR signature and not a commercial license grant.
+- **Internal owner operation:** Owner-declared only; not independently verified by the repository evidence. This is not a commercial license grant.
 - **Commercial rights:** Commercial use, distribution, sublicensing, or deployment of Covered Materials for third parties requires verified authority over the identified materials, counsel sign-off, and a completed, valid, executed Schedule A. Repository access, publication, passage of time, payment alone, or an incomplete Schedule A grants no such rights.
 
 ## Commercial licensing
@@ -153,7 +153,7 @@ The source-structure review is recorded in [`docs/KNOWN_GAPS.md`](docs/KNOWN_GAP
 6. `tools/compliance_scan.py` is a heuristic text scanner; its score does not prove cryptographic correctness, complete dependency provenance, policy compliance, or certification.
 7. The imported audit artifact is preserved as received and is not treated as a verified audit result.
 
-The latest main CI workflow passed. That does not resolve the implementation gaps above or establish a production security review. No production integration approval or legal certification is claimed.
+The current main-head CI state is NOT_VERIFIED in this review. Historical CI success does not resolve the implementation gaps above or establish a production security review. No production integration approval or legal certification is claimed.
 
 ## Change and release discipline
 
