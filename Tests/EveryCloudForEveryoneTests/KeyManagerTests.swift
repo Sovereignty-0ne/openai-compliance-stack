@@ -67,47 +67,47 @@ final class KeyManagerTests: XCTestCase {
     }
 }
 
-final class Blake3HasherTests: XCTestCase {
+final class SHA256HasherTests: XCTestCase {
 
     func testHashProducesNonEmptyString() {
-        let hash = Blake3Hasher.hash("hello world")
+        let hash = SHA256Hasher.hash("hello world")
         XCTAssertFalse(hash.isEmpty)
     }
 
     func testHashIsHexEncoded() {
-        let hash = Blake3Hasher.hash("test")
+        let hash = SHA256Hasher.hash("test")
         let hexChars = CharacterSet(charactersIn: "0123456789abcdef")
         XCTAssertTrue(hash.unicodeScalars.allSatisfy { hexChars.contains($0) })
     }
 
     func testSameInputProducesSameHash() {
-        let h1 = Blake3Hasher.hash("deterministic")
-        let h2 = Blake3Hasher.hash("deterministic")
+        let h1 = SHA256Hasher.hash("deterministic")
+        let h2 = SHA256Hasher.hash("deterministic")
         XCTAssertEqual(h1, h2)
     }
 
     func testDifferentInputsProduceDifferentHashes() {
-        let h1 = Blake3Hasher.hash("apple")
-        let h2 = Blake3Hasher.hash("orange")
+        let h1 = SHA256Hasher.hash("apple")
+        let h2 = SHA256Hasher.hash("orange")
         XCTAssertNotEqual(h1, h2)
     }
 
     func testVerifyReturnsTrueForMatchingHash() {
         let data = Data("verify me".utf8)
-        let hash = Blake3Hasher.hash(data)
-        XCTAssertTrue(Blake3Hasher.verify(data: data, expectedHex: hash))
+        let hash = SHA256Hasher.hash(data)
+        XCTAssertTrue(SHA256Hasher.verify(data: data, expectedHex: hash))
     }
 
     func testVerifyReturnsFalseForMismatch() {
         let data = Data("original".utf8)
-        XCTAssertFalse(Blake3Hasher.verify(data: data, expectedHex: "deadbeef"))
+        XCTAssertFalse(SHA256Hasher.verify(data: data, expectedHex: "deadbeef"))
     }
 
     func testVerifyIsCaseInsensitive() {
         let data = Data("case".utf8)
-        let lower = Blake3Hasher.hash(data)
+        let lower = SHA256Hasher.hash(data)
         let upper = lower.uppercased()
-        XCTAssertTrue(Blake3Hasher.verify(data: data, expectedHex: upper))
+        XCTAssertTrue(SHA256Hasher.verify(data: data, expectedHex: upper))
     }
 }
 
