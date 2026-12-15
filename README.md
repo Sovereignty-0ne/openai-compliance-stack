@@ -143,17 +143,18 @@ The compliance scanner is heuristic. Its score is not a compliance attestation, 
 
 ## Known implementation and validation gaps
 
-The source-structure review is recorded in [`docs/KNOWN_GAPS.md`](docs/KNOWN_GAPS.md). Material gaps include:
+The source-structure review and current evidence boundaries are recorded in [`docs/KNOWN_GAPS.md`](docs/KNOWN_GAPS.md). This PR adds the following Swift components:
 
-1. The Swift test tree references `QResist` and `UniversalCloudSealer`, but corresponding implementations were not present in the reviewed source tree.
-2. `Argon2Wrapper.swift` calls CryptoSwift Scrypt; it is not an Argon2id implementation.
-3. `Blake3Hasher.swift` computes SHA-256; it is not BLAKE3.
-4. `ledger_append.py` uses SHA-256 rather than SHA3-512, uses an in-process threading lock rather than a cross-process file lock, and does not verify the existing chain before append.
-5. The imported material does not establish ML-DSA, ML-KEM, or another post-quantum cryptographic implementation.
-6. `tools/compliance_scan.py` is a heuristic text scanner; its score does not prove cryptographic correctness, complete dependency provenance, policy compliance, or certification.
-7. The imported audit artifact is preserved as received and is not treated as a verified audit result.
+1. `QResist.swift` is a thread-safe, latched digest-mismatch circuit breaker. It compares caller-supplied digest strings; it does not calculate BLAKE3, authenticate a provider, attest a device, or authorize cloud operations.
+2. `UniversalCloudSealer.swift` provides local AES-256-GCM seal/open using the package's Scrypt KDF. It does not upload to cloud providers. Provider-specific operations return explicit failures because no provider adapters are registered.
+3. `ScryptWrapper.swift` names the actual CryptoSwift Scrypt KDF. `Argon2Wrapper` remains only as a deprecated compatibility alias; Argon2id is not implemented.
+4. `SHA256Hasher.swift` names the actual SHA-256 algorithm. `Blake3Hasher` remains only as a deprecated compatibility alias; BLAKE3 is not implemented.
+5. `ledger_append.py` uses SHA-256 rather than SHA3-512, uses an in-process threading lock rather than a cross-process file lock, and does not verify the existing chain before append.
+6. The imported material does not establish ML-DSA, ML-KEM, SLH-DSA, or another post-quantum cryptographic implementation.
+7. `tools/compliance_scan.py` is a heuristic text scanner; its score does not prove cryptographic correctness, complete dependency provenance, policy compliance, or certification.
+8. The imported audit artifact is preserved as received and is not treated as a verified audit result.
 
-The latest main CI workflow passed. That does not resolve the implementation gaps above or establish a production security review. No production integration approval or legal certification is claimed.
+This PR adds a macOS Swift package workflow that runs the XCTest suite and requires observed XCTest case execution. **PR CI remains NOT_RUN until the new workflow completes.** No production integration approval, cloud-provider integration, independent security review, or legal certification is claimed.
 
 ## Change and release discipline
 
