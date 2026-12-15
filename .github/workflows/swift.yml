@@ -33,7 +33,7 @@ jobs:
           log_file="$(mktemp)"
           trap 'rm -f "$log_file"' EXIT
           swift test --parallel 2>&1 | tee "$log_file"
-          test_count="$(grep -cE 'Testing EveryCloudForEveryoneTests\.' "$log_file" || true)"
+          test_count="$(grep -cE "Test Case .*EveryCloudForEveryoneTests" "$log_file" || true)"
           if [[ "$test_count" -lt 1 ]]; then
             echo "::error::swift test exited without executing any XCTest cases"
             exit 1
